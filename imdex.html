@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Starter Mobil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { filter: drop-shadow(0 0 5px currentColor); }
+      50% { filter: drop-shadow(0 0 20px currentColor); }
+    }
+    
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes spark {
+      0% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0; transform: scale(0); }
+    }
+    
+    @keyframes flow {
+      0% { stroke-dashoffset: 100; }
+      100% { stroke-dashoffset: 0; }
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px) rotate(-1deg); }
+      75% { transform: translateX(2px) rotate(1deg); }
+    }
+    
+    .animate-pulse-glow {
+      animation: pulse-glow 1.5s ease-in-out infinite;
+    }
+    
+    .animate-rotate {
+      animation: rotate 0.5s linear infinite;
+    }
+    
+    .animate-spark {
+      animation: spark 0.3s ease-out forwards;
+    }
+    
+    .animate-flow {
+      stroke-dasharray: 10 5;
+      animation: flow 1s linear infinite;
+    }
+    
+    .animate-bounce-in {
+      animation: bounce-in 0.5s ease-out forwards;
+    }
+    
+    .animate-shake {
+      animation: shake 0.1s ease-in-out infinite;
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+    }
+    
+    .tab-active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+    }
+    
+    .component-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .component-card:hover {
+      transform: scale(1.02);
+    }
+    
+    .component-card.active {
+      border-color: #f59e0b;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+    }
+    
+    .quiz-option {
+      transition: all 0.2s ease;
+    }
+    
+    .quiz-option:hover:not(.disabled) {
+      transform: translateX(5px);
+      border-color: #f59e0b;
+    }
+    
+    .quiz-option.correct {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #10b981;
+      color: white;
+    }
+    
+    .quiz-option.wrong {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: #ef4444;
+      color: white;
+    }
+    
+    .progress-bar {
+      transition: width 0.5s ease;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);"><!-- Header -->
+   <header class="sticky top-0 z-50 backdrop-blur-lg bg-slate-900/80 border-b border-amber-500/20">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div>
+       <div>
+        <h1 id="main-title" class="text-xl font-bold text-white">Sistem Starter Mobil</h1>
+        <p id="subtitle" class="text-amber-400 text-sm">Pelajari cara kerja starter mobil</p>
+       </div>
+      </div>
+      <div class="hidden md:flex items-center gap-2 text-slate-400 text-sm"><span>🔧</span> <span>Pembelajaran Interaktif</span>
+      </div>
+     </div>
+    </div>
+   </header><!-- Tab Navigation -->
+   <nav class="max-w-6xl mx-auto px-4 py-4">
+    <div class="flex flex-wrap gap-2 bg-slate-800/50 p-2 rounded-2xl"><button onclick="showTab('animasi')" id="tab-animasi" class="tab-btn flex-1 min-w-max px-4 py-3 rounded-xl font-semibold text-sm transition-all tab-active"> 🎬 Animasi </button> <button onclick="showTab('komponen')" id="tab-komponen" class="tab-btn flex-1 min-w-max px-4 py-3 rounded-xl font-semibold text-sm transition-all text-slate-400 hover:text-white hover:bg-slate-700"> 🔩 Komponen </button> <button onclick="showTab('penjelasan')" id="tab-penjelasan" class="tab-btn flex-1 min-w-max px-4 py-3 rounded-xl font-semibold text-sm transition-all text-slate-400 hover:text-white hover:bg-slate-700"> 📖 Penjelasan </button> <button onclick="showTab('kuis')" id="tab-kuis" class="tab-btn flex-1 min-w-max px-4 py-3 rounded-xl font-semibold text-sm transition-all text-slate-400 hover:text-white hover:bg-slate-700"> 📝 Kuis </button>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="max-w-6xl mx-auto px-4 pb-8"><!-- Tab: Animasi -->
+    <section id="content-animasi" class="tab-content">
+     <div class="bg-slate-800/50 rounded-3xl p-6 border border-slate-700">
+      <div class="text-center mb-6">
+       <h2 class="text-2xl font-bold text-white mb-2">Simulasi Sistem Starter</h2>
+       <p class="text-slate-400">Klik tombol START untuk melihat animasi cara kerja sistem starter</p>
+      </div><!-- Animation SVG -->
+      <div class="relative bg-slate-900 rounded-2xl p-4 mb-6 overflow-hidden">
+       <svg id="starter-animation" viewbox="0 0 800 500" class="w-full h-auto"><!-- Background Grid --> <defs>
+         <pattern id="grid" width="40" height="40" patternunits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.5" />
+         </pattern>
+         <lineargradient id="batteryGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#22c55e" />
+          <stop offset="100%" style="stop-color:#16a34a" />
+         </lineargradient>
+         <lineargradient id="motorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#f59e0b" />
+          <stop offset="100%" style="stop-color:#d97706" />
+         </lineargradient>
+         <lineargradient id="engineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#64748b" />
+          <stop offset="100%" style="stop-color:#475569" />
+         </lineargradient>
+        </defs> <rect width="800" height="500" fill="url(#grid)" /> <!-- Battery (Aki) --> <g id="battery-group" transform="translate(50, 150)">
+         <rect x="0" y="0" width="120" height="180" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="3" />
+         <rect x="30" y="-15" width="20" height="15" fill="#22c55e" rx="3" />
+         <rect x="70" y="-15" width="20" height="15" fill="#ef4444" rx="3" />
+         <text x="45" y="-20" fill="#22c55e" font-size="12" font-weight="bold">
+          +
+         </text>
+         <text x="85" y="-20" fill="#ef4444" font-size="12" font-weight="bold">
+          -
+         </text>
+         <rect id="battery-level" x="10" y="20" width="100" height="150" rx="5" fill="url(#batteryGrad)" opacity="0.8" />
+         <text x="60" y="100" fill="white" font-size="18" font-weight="bold" text-anchor="middle">
+          12V
+         </text>
+         <text x="60" y="125" fill="white" font-size="12" text-anchor="middle">
+          AKI
+         </text>
+        </g> <!-- Ignition Switch (Kunci Kontak) --> <g id="ignition-group" transform="translate(250, 80)">
+         <circle cx="50" cy="50" r="45" fill="#1e293b" stroke="#f59e0b" stroke-width="3" />
+         <circle cx="50" cy="50" r="35" fill="#0f172a" />
+         <rect id="key" x="45" y="30" width="10" height="40" fill="#f59e0b" rx="2" transform-origin="50px 50px" />
+         <text x="50" y="110" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">
+          KUNCI KONTAK
+         </text>
+         <circle cx="20" cy="30" r="5" fill="#475569" />
+         <circle cx="80" cy="30" r="5" fill="#475569" />
+         <circle cx="20" cy="70" r="5" fill="#475569" />
+         <circle cx="80" cy="70" r="5" fill="#475569" />
+         <text x="20" y="18" fill="#64748b" font-size="8" text-anchor="middle">
+          OFF
+         </text>
+         <text x="80" y="18" fill="#64748b" font-size="8" text-anchor="middle">
+          ACC
+         </text>
+         <text x="20" y="90" fill="#64748b" font-size="8" text-anchor="middle">
+          ON
+         </text>
+         <text x="80" y="90" fill="#64748b" font-size="8" text-anchor="middle">
+          START
+         </text>
+        </g> <!-- Relay Starter --> <g id="relay-group" transform="translate(250, 250)">
+         <rect x="0" y="0" width="100" height="80" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="3" />
+         <rect id="relay-contact" x="20" y="30" width="60" height="8" fill="#475569" rx="2" />
+         <circle cx="25" cy="34" r="6" fill="#8b5cf6" />
+         <circle cx="75" cy="34" r="6" fill="#8b5cf6" />
+         <text x="50" y="65" fill="#8b5cf6" font-size="10" font-weight="bold" text-anchor="middle">
+          RELAY
+         </text>
+        </g> <!-- Starter Motor --> <g id="motor-group" transform="translate(450, 180)">
+         <ellipse cx="80" cy="80" rx="75" ry="75" fill="#1e293b" stroke="#f59e0b" stroke-width="4" />
+         <ellipse cx="80" cy="80" rx="55" ry="55" fill="#0f172a" />
+         <g id="motor-rotor">
+          <rect x="70" y="30" width="20" height="100" fill="url(#motorGrad)" rx="3" />
+          <rect x="30" y="70" width="100" height="20" fill="url(#motorGrad)" rx="3" />
+         </g>
+         <circle cx="80" cy="80" r="15" fill="#f59e0b" />
+         <text x="80" y="175" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">
+          MOTOR STARTER
+         </text>
+        </g> <!-- Pinion Gear --> <g id="pinion-group" transform="translate(590, 220)">
+         <circle cx="30" cy="40" r="25" fill="#1e293b" stroke="#ec4899" stroke-width="3" />
+         <g id="pinion-gear">
+          <path d="M30,20 L35,15 L40,20 L40,25 L45,30 L40,35 L40,40 L45,45 L40,50 L35,45 L30,50 L25,45 L20,50 L15,45 L20,40 L15,35 L20,30 L15,25 L20,20 L25,15 Z" fill="#ec4899" />
+         </g>
+         <circle cx="30" cy="40" r="8" fill="#0f172a" />
+         <text x="30" y="85" fill="#ec4899" font-size="10" font-weight="bold" text-anchor="middle">
+          PINION
+         </text>
+        </g> <!-- Flywheel / Ring Gear --> <g id="flywheel-group" transform="translate(670, 150)">
+         <circle cx="60" cy="100" r="90" fill="#1e293b" stroke="#64748b" stroke-width="4" />
+         <circle cx="60" cy="100" r="70" fill="#0f172a" />
+         <g id="flywheel-teeth">
+          <path d="M60,15 L65,10 L70,15 M60,185 L65,190 L70,185" stroke="#64748b" stroke-width="2" fill="none" />
+         </g>
+         <g id="flywheel-rotor">
+          <ellipse cx="60" cy="100" rx="50" ry="50" fill="url(#engineGrad)" opacity="0.5" />
+          <line x1="60" y1="50" x2="60" y2="150" stroke="#475569" stroke-width="3" />
+          <line x1="10" y1="100" x2="110" y2="100" stroke="#475569" stroke-width="3" />
+         </g>
+         <circle cx="60" cy="100" r="20" fill="#334155" />
+         <text x="60" y="210" fill="#64748b" font-size="11" font-weight="bold" text-anchor="middle">
+          FLYWHEEL
+         </text>
+         <text x="60" y="225" fill="#64748b" font-size="9" text-anchor="middle">
+          (Ring Gear)
+         </text>
+        </g> <!-- Wiring / Cables --> <g id="wiring"><!-- Battery to Ignition (positive) -->
+         <path id="wire1" d="M170,165 Q210,165 250,130" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" opacity="0.3" /> <!-- Ignition to Relay -->
+         <path id="wire2" d="M300,180 L300,250" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" opacity="0.3" /> <!-- Battery to Relay (main power) -->
+         <path id="wire3" d="M170,250 Q210,290 250,290" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" opacity="0.3" /> <!-- Relay to Motor -->
+         <path id="wire4" d="M350,290 Q400,290 450,260" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" opacity="0.3" /> <!-- Motor to Ground -->
+         <path id="wire5" d="M450,340 L170,340 L170,330" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" opacity="0.3" />
+        </g> <!-- Current Flow Indicators --> <g id="current-flow" opacity="0">
+         <circle id="flow1" cx="0" cy="0" r="6" fill="#22c55e">
+          <animatemotion dur="1s" repeatcount="indefinite" path="M170,165 Q210,165 250,130" />
+         </circle>
+         <circle id="flow2" cx="0" cy="0" r="6" fill="#f59e0b">
+          <animatemotion dur="0.5s" repeatcount="indefinite" path="M300,180 L300,250" />
+         </circle>
+         <circle id="flow3" cx="0" cy="0" r="8" fill="#ef4444">
+          <animatemotion dur="1s" repeatcount="indefinite" path="M170,250 Q210,290 250,290" />
+         </circle>
+         <circle id="flow4" cx="0" cy="0" r="8" fill="#ef4444">
+          <animatemotion dur="0.8s" repeatcount="indefinite" path="M350,290 Q400,290 450,260" />
+         </circle>
+        </g> <!-- Spark Effect --> <g id="spark-effect" opacity="0" transform="translate(620, 240)">
+         <polygon points="0,10 5,0 10,10 20,5 10,10 15,20 10,10 0,15" fill="#fbbf24" />
+         <polygon points="0,10 5,0 10,10 20,5 10,10 15,20 10,10 0,15" fill="#fbbf24" transform="rotate(45, 10, 10)" />
+        </g> <!-- Status Labels --> <g id="status-labels">
+         <rect x="20" y="420" width="760" height="60" fill="#0f172a" rx="10" />
+         <text id="status-text" x="400" y="458" fill="#f59e0b" font-size="16" font-weight="bold" text-anchor="middle">
+          Tekan tombol START untuk memulai simulasi
+         </text>
+        </g> <!-- Step Indicators --> <g id="step-indicators" transform="translate(50, 380)">
+         <circle id="step1" cx="20" cy="20" r="15" fill="#1e293b" stroke="#475569" stroke-width="2" />
+         <text x="20" y="25" fill="#475569" font-size="12" font-weight="bold" text-anchor="middle">
+          1
+         </text>
+         <line x1="40" y1="20" x2="130" y2="20" stroke="#475569" stroke-width="2" />
+         <circle id="step2" cx="150" cy="20" r="15" fill="#1e293b" stroke="#475569" stroke-width="2" />
+         <text x="150" y="25" fill="#475569" font-size="12" font-weight="bold" text-anchor="middle">
+          2
+         </text>
+         <line x1="170" y1="20" x2="260" y2="20" stroke="#475569" stroke-width="2" />
+         <circle id="step3" cx="280" cy="20" r="15" fill="#1e293b" stroke="#475569" stroke-width="2" />
+         <text x="280" y="25" fill="#475569" font-size="12" font-weight="bold" text-anchor="middle">
+          3
+         </text>
+         <line x1="300" y1="20" x2="390" y2="20" stroke="#475569" stroke-width="2" />
+         <circle id="step4" cx="410" cy="20" r="15" fill="#1e293b" stroke="#475569" stroke-width="2" />
+         <text x="410" y="25" fill="#475569" font-size="12" font-weight="bold" text-anchor="middle">
+          4
+         </text>
+         <line x1="430" y1="20" x2="520" y2="20" stroke="#475569" stroke-width="2" />
+         <circle id="step5" cx="540" cy="20" r="15" fill="#1e293b" stroke="#475569" stroke-width="2" />
+         <text x="540" y="25" fill="#475569" font-size="12" font-weight="bold" text-anchor="middle">
+          5
+         </text>
+        </g>
+       </svg>
+      </div><!-- Control Buttons -->
+      <div class="flex flex-wrap justify-center gap-4"><button id="start-btn" onclick="startAnimation()" class="px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all transform hover:scale-105 flex items-center gap-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg> START </button> <button id="reset-btn" onclick="resetAnimation()" class="px-8 py-4 bg-gradient-to-r from-slate-600 to-slate-700 text-white font-bold rounded-xl hover:from-slate-700 hover:to-slate-800 transition-all transform hover:scale-105 flex items-center gap-2">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg> RESET </button>
+      </div>
+     </div>
+    </section><!-- Tab: Komponen -->
+    <section id="content-komponen" class="tab-content hidden">
+     <div class="grid md:grid-cols-2 gap-6"><!-- Komponen 1: Aki -->
+      <div class="component-card bg-slate-800/50 rounded-2xl p-6 border-2 border-slate-700" onclick="showComponentDetail('aki')">
+       <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center flex-shrink-0">
+         <svg class="w-10 h-10 text-white" viewbox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="12" height="16" rx="2" /> <rect x="9" y="2" width="2" height="2" /> <rect x="13" y="2" width="2" height="2" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold text-white mb-2">1. Aki (Baterai)</h3>
+         <p class="text-slate-400 text-sm mb-3">Sumber energi listrik utama untuk sistem starter</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-medium">12V DC</span> <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-medium">Lead-Acid</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Komponen 2: Kunci Kontak -->
+      <div class="component-card bg-slate-800/50 rounded-2xl p-6 border-2 border-slate-700" onclick="showComponentDetail('kunci')">
+       <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center flex-shrink-0">
+         <svg class="w-10 h-10 text-white" viewbox="0 0 24 24" fill="currentColor"><circle cx="8" cy="8" r="5" fill="none" stroke="currentColor" stroke-width="2" /> <rect x="11" y="7" width="10" height="3" rx="1" /> <rect x="17" y="10" width="2" height="3" /> <rect x="20" y="10" width="2" height="2" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold text-white mb-2">2. Kunci Kontak</h3>
+         <p class="text-slate-400 text-sm mb-3">Saklar utama yang mengontrol aliran listrik</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-amber-500/20 text-amber-400 rounded-full text-xs font-medium">4 Posisi</span> <span class="px-3 py-1 bg-amber-500/20 text-amber-400 rounded-full text-xs font-medium">Switch</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Komponen 3: Relay Starter -->
+      <div class="component-card bg-slate-800/50 rounded-2xl p-6 border-2 border-slate-700" onclick="showComponentDetail('relay')">
+       <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-purple-400 to-violet-600 flex items-center justify-center flex-shrink-0">
+         <svg class="w-10 h-10 text-white" viewbox="0 0 24 24" fill="currentColor"><rect x="4" y="6" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" /> <circle cx="8" cy="12" r="2" /> <circle cx="16" cy="12" r="2" /> <line x1="10" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="2" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold text-white mb-2">3. Relay Starter</h3>
+         <p class="text-slate-400 text-sm mb-3">Saklar elektromagnetik untuk arus besar</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs font-medium">Solenoid</span> <span class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs font-medium">High Current</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Komponen 4: Motor Starter -->
+      <div class="component-card bg-slate-800/50 rounded-2xl p-6 border-2 border-slate-700" onclick="showComponentDetail('motor')">
+       <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-orange-400 to-red-600 flex items-center justify-center flex-shrink-0">
+         <svg class="w-10 h-10 text-white" viewbox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /> <circle cx="12" cy="12" r="4" fill="currentColor" /> <line x1="12" y1="3" x2="12" y2="7" stroke="currentColor" stroke-width="2" /> <line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" stroke-width="2" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold text-white mb-2">4. Motor Starter</h3>
+         <p class="text-slate-400 text-sm mb-3">Mengubah energi listrik menjadi putaran mekanis</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs font-medium">DC Motor</span> <span class="px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs font-medium">High Torque</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Komponen 5: Pinion Gear -->
+      <div class="component-card bg-slate-800/50 rounded-2xl p-6 border-2 border-slate-700" onclick="showComponentDetail('pinion')">
+       <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-pink-400 to-rose-600 flex items-center justify-center flex-shrink-0">
+         <svg class="w-10 h-10 text-white" viewbox="0 0 24 24" fill="currentColor"><path d="M12,2 L14,6 L18,4 L16,8 L20,10 L16,12 L18,16 L14,14 L12,18 L10,14 L6,16 L8,12 L4,10 L8,8 L6,4 L10,6 Z" /> <circle cx="12" cy="10" r="3" fill="white" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold text-white mb-2">5. Pinion Gear</h3>
+         <p class="text-slate-400 text-sm mb-3">Gigi kecil yang menghubungkan motor ke flywheel</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-xs font-medium">Bendix</span> <span class="px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-xs font-medium">Overrunning</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Komponen 6: Flywheel -->
+      <div class="component-card bg-slate-800/50 rounded-2xl p-6 border-2 border-slate-700" onclick="showComponentDetail('flywheel')">
+       <div class="flex items-start gap-4">
+        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center flex-shrink-0">
+         <svg class="w-10 h-10 text-white" viewbox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" /> <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2" /> <circle cx="12" cy="12" r="2" fill="currentColor" />
+         </svg>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold text-white mb-2">6. Flywheel (Ring Gear)</h3>
+         <p class="text-slate-400 text-sm mb-3">Roda gila dengan gigi yang terhubung ke crankshaft</p>
+         <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-slate-500/20 text-slate-400 rounded-full text-xs font-medium">Cast Iron</span> <span class="px-3 py-1 bg-slate-500/20 text-slate-400 rounded-full text-xs font-medium">Inertia</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Component Detail Modal -->
+     <div id="component-detail" class="hidden mt-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-6 border border-amber-500/30">
+      <div class="flex justify-between items-start mb-4">
+       <h3 id="detail-title" class="text-2xl font-bold text-amber-400"></h3><button onclick="hideComponentDetail()" class="text-slate-400 hover:text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg></button>
+      </div>
+      <div id="detail-content" class="text-slate-300 leading-relaxed"></div>
+     </div>
+    </section><!-- Tab: Penjelasan -->
+    <section id="content-penjelasan" class="tab-content hidden">
+     <div class="space-y-6"><!-- Intro -->
+      <div class="bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-2xl p-6 border border-amber-500/30">
+       <h2 class="text-2xl font-bold text-amber-400 mb-4">🚗 Apa itu Sistem Starter?</h2>
+       <p class="text-slate-300 leading-relaxed text-lg">Sistem starter adalah rangkaian komponen elektrik dan mekanik yang berfungsi untuk <strong class="text-white">menghidupkan mesin kendaraan</strong>. Sistem ini mengubah energi listrik dari aki menjadi energi mekanik yang memutar crankshaft mesin hingga mesin dapat menyala sendiri.</p>
+      </div><!-- Prinsip Kerja -->
+      <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
+       <h2 class="text-2xl font-bold text-white mb-6">⚡ Prinsip Kerja Sistem Starter</h2>
+       <div class="space-y-4"><!-- Step 1 -->
+        <div class="flex gap-4 items-start p-4 bg-slate-900/50 rounded-xl">
+         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center flex-shrink-0"><span class="text-white font-bold text-lg">1</span>
+         </div>
+         <div>
+          <h4 class="text-lg font-semibold text-green-400 mb-2">Kunci Kontak Diputar ke Posisi START</h4>
+          <p class="text-slate-400">Saat pengemudi memutar kunci kontak ke posisi START, saklar kunci kontak menutup dan menghubungkan arus listrik dari aki ke relay starter. Ini adalah langkah awal yang memulai seluruh proses starting.</p>
+         </div>
+        </div><!-- Step 2 -->
+        <div class="flex gap-4 items-start p-4 bg-slate-900/50 rounded-xl">
+         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center flex-shrink-0"><span class="text-white font-bold text-lg">2</span>
+         </div>
+         <div>
+          <h4 class="text-lg font-semibold text-amber-400 mb-2">Relay Starter Teraktivasi</h4>
+          <p class="text-slate-400">Arus listrik yang mengalir ke relay starter mengaktifkan elektromagnet di dalamnya. Elektromagnet ini menarik kontak dan menutup sirkuit utama, memungkinkan arus listrik besar (100-300 Ampere) mengalir dari aki ke motor starter.</p>
+         </div>
+        </div><!-- Step 3 -->
+        <div class="flex gap-4 items-start p-4 bg-slate-900/50 rounded-xl">
+         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-violet-600 flex items-center justify-center flex-shrink-0"><span class="text-white font-bold text-lg">3</span>
+         </div>
+         <div>
+          <h4 class="text-lg font-semibold text-purple-400 mb-2">Motor Starter Berputar</h4>
+          <p class="text-slate-400">Motor starter menerima arus listrik besar dan mulai berputar dengan kecepatan tinggi (2000-3000 RPM). Motor starter adalah motor DC seri yang menghasilkan torsi tinggi pada kecepatan rendah, ideal untuk menghidupkan mesin.</p>
+         </div>
+        </div><!-- Step 4 -->
+        <div class="flex gap-4 items-start p-4 bg-slate-900/50 rounded-xl">
+         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-rose-600 flex items-center justify-center flex-shrink-0"><span class="text-white font-bold text-lg">4</span>
+         </div>
+         <div>
+          <h4 class="text-lg font-semibold text-pink-400 mb-2">Pinion Gear Berkaitan dengan Flywheel</h4>
+          <p class="text-slate-400">Bersamaan dengan motor berputar, mekanisme solenoid mendorong pinion gear maju hingga berkaitan dengan ring gear pada flywheel. Sistem ini disebut pre-engagement starter, di mana pinion bergerak sebelum motor mencapai kecepatan penuh.</p>
+         </div>
+        </div><!-- Step 5 -->
+        <div class="flex gap-4 items-start p-4 bg-slate-900/50 rounded-xl">
+         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center flex-shrink-0"><span class="text-white font-bold text-lg">5</span>
+         </div>
+         <div>
+          <h4 class="text-lg font-semibold text-slate-300 mb-2">Mesin Hidup &amp; Pinion Lepas</h4>
+          <p class="text-slate-400">Putaran motor starter diteruskan ke crankshaft melalui flywheel. Setelah mesin hidup dan berputar sendiri, pengemudi melepas kunci kontak. Pinion gear secara otomatis terlepas dari flywheel melalui mekanisme overrunning clutch untuk mencegah kerusakan.</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Fun Facts -->
+      <div class="bg-gradient-to-r from-violet-500/20 to-purple-500/20 rounded-2xl p-6 border border-violet-500/30">
+       <h2 class="text-2xl font-bold text-violet-400 mb-4">🌟 Fakta Menarik</h2>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="flex items-start gap-3"><span class="text-2xl">⚡</span>
+         <p class="text-slate-300">Motor starter mengonsumsi arus listrik <strong class="text-white">100-300 Ampere</strong>, setara dengan menyalakan 100 lampu bohlam sekaligus!</p>
+        </div>
+        <div class="flex items-start gap-3"><span class="text-2xl">🔄</span>
+         <p class="text-slate-300">Pinion gear berputar <strong class="text-white">10x lebih cepat</strong> dari flywheel karena perbedaan jumlah gigi (rasio sekitar 10:1).</p>
+        </div>
+        <div class="flex items-start gap-3"><span class="text-2xl">🕐</span>
+         <p class="text-slate-300">Proses starting hanya membutuhkan waktu <strong class="text-white">2-5 detik</strong> pada kondisi normal.</p>
+        </div>
+        <div class="flex items-start gap-3"><span class="text-2xl">🏋️</span>
+         <p class="text-slate-300">Motor starter menghasilkan torsi <strong class="text-white">8-15 Nm</strong> untuk memutar mesin yang berat.</p>
+        </div>
+       </div>
+      </div><!-- Tips -->
+      <div class="bg-gradient-to-r from-emerald-500/20 to-green-500/20 rounded-2xl p-6 border border-emerald-500/30">
+       <h2 class="text-2xl font-bold text-emerald-400 mb-4">💡 Tips Merawat Sistem Starter</h2>
+       <ul class="space-y-3 text-slate-300">
+        <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span> <span>Jangan menekan starter lebih dari <strong class="text-white">10 detik</strong> terus-menerus untuk mencegah overheating.</span></li>
+        <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span> <span>Periksa kondisi aki secara berkala - aki yang lemah membebani motor starter.</span></li>
+        <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span> <span>Pastikan kabel-kabel starter dalam kondisi baik dan tidak berkarat.</span></li>
+        <li class="flex items-start gap-3"><span class="text-emerald-400 font-bold">✓</span> <span>Jika terdengar bunyi "klik" saat starting, periksa relay starter atau solenoid.</span></li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- Tab: Kuis -->
+    <section id="content-kuis" class="tab-content hidden">
+     <div class="bg-slate-800/50 rounded-3xl p-6 border border-slate-700"><!-- Quiz Header -->
+      <div class="text-center mb-8">
+       <h2 class="text-2xl font-bold text-white mb-2">📝 Kuis Sistem Starter</h2>
+       <p class="text-slate-400">Uji pemahamanmu tentang sistem starter mobil!</p>
+      </div><!-- Progress Bar -->
+      <div class="mb-8">
+       <div class="flex justify-between text-sm text-slate-400 mb-2"><span>Progres</span> <span id="quiz-progress">0/10</span>
+       </div>
+       <div class="h-3 bg-slate-700 rounded-full overflow-hidden">
+        <div id="progress-fill" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 progress-bar" style="width: 0%"></div>
+       </div>
+      </div><!-- Quiz Content -->
+      <div id="quiz-container"><!-- Question will be rendered here -->
+      </div><!-- Quiz Result -->
+      <div id="quiz-result" class="hidden text-center py-8">
+       <div id="result-icon" class="text-8xl mb-4"></div>
+       <h3 id="result-title" class="text-3xl font-bold mb-2"></h3>
+       <p id="result-score" class="text-xl text-slate-400 mb-6"></p><button onclick="restartQuiz()" class="px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold rounded-xl hover:from-amber-600 hover:to-orange-700 transition-all"> Coba Lagi </button>
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="border-t border-slate-800 py-6">
+    <div class="max-w-6xl mx-auto px-4 text-center text-slate-500 text-sm">
+     <p>🔧 Dibuat dengan ❤️ untuk pembelajaran otomotif</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default Configuration
+    const defaultConfig = {
+      main_title: 'Sistem Starter Mobil',
+      subtitle: 'Pelajari cara kerja starter mobil',
+      primary_color: '#f59e0b',
+      secondary_color: '#1e293b',
+      text_color: '#f8fafc',
+      accent_color: '#22c55e',
+      background_color: '#0f172a'
+    };
+    
+    let config = { ...defaultConfig };
+
+    // Element SDK Implementation
+    const elementImpl = {
+      defaultConfig,
+      
+      async onConfigChange(newConfig) {
+        config = { ...defaultConfig, ...newConfig };
+        
+        // Update text content
+        document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+        document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+        
+        // Update colors
+        document.documentElement.style.setProperty('--primary', config.primary_color);
+        document.documentElement.style.setProperty('--background', config.background_color);
+        document.documentElement.style.setProperty('--text', config.text_color);
+      },
+      
+      mapToCapabilities(config) {
+        return {
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        };
+      },
+      
+      mapToEditPanelValues(config) {
+        return new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['subtitle', config.subtitle || defaultConfig.subtitle]
+        ]);
+      }
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init(elementImpl);
+    }
+
+    // Tab Management
+    function showTab(tabName) {
+      // Hide all content
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      
+      // Remove active from all tabs
+      document.querySelectorAll('.tab-btn').forEach(el => {
+        el.classList.remove('tab-active');
+        el.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-700');
+      });
+      
+      // Show selected content
+      document.getElementById(`content-${tabName}`).classList.remove('hidden');
+      
+      // Activate selected tab
+      const activeTab = document.getElementById(`tab-${tabName}`);
+      activeTab.classList.add('tab-active');
+      activeTab.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-slate-700');
+      
+      // Initialize quiz if switching to quiz tab
+      if (tabName === 'kuis' && currentQuestion === 0) {
+        renderQuestion();
+      }
+    }
+
+    // Animation Variables
+    let animationRunning = false;
+    let animationStep = 0;
+
+    // Animation Functions
+    function startAnimation() {
+      if (animationRunning) return;
+      animationRunning = true;
+      animationStep = 0;
+      
+      runAnimationStep(1);
+    }
+
+    function runAnimationStep(step) {
+      const statusText = document.getElementById('status-text');
+      const steps = document.querySelectorAll('[id^="step"]');
+      
+      // Reset previous step indicators
+      steps.forEach((s, i) => {
+        if (i + 1 < step) {
+          s.setAttribute('fill', '#22c55e');
+          s.setAttribute('stroke', '#22c55e');
+        }
+      });
+      
+      // Highlight current step
+      const currentStepEl = document.getElementById(`step${step}`);
+      if (currentStepEl) {
+        currentStepEl.setAttribute('fill', '#f59e0b');
+        currentStepEl.setAttribute('stroke', '#f59e0b');
+      }
+
+      switch(step) {
+        case 1:
+          // Turn key
+          statusText.textContent = '🔑 Langkah 1: Memutar kunci kontak ke posisi START...';
+          const key = document.getElementById('key');
+          key.style.transition = 'transform 0.5s ease';
+          key.style.transform = 'rotate(90deg)';
+          document.getElementById('wire1').setAttribute('opacity', '1');
+          document.getElementById('wire1').classList.add('animate-flow');
+          
+          setTimeout(() => runAnimationStep(2), 1500);
+          break;
+          
+        case 2:
+          // Activate relay
+          statusText.textContent = '⚡ Langkah 2: Relay starter teraktivasi, elektromagnet menarik kontak...';
+          const relayContact = document.getElementById('relay-contact');
+          relayContact.style.transition = 'transform 0.3s ease';
+          relayContact.style.transform = 'translateY(-5px)';
+          relayContact.setAttribute('fill', '#8b5cf6');
+          
+          document.getElementById('wire2').setAttribute('opacity', '1');
+          document.getElementById('wire2').classList.add('animate-flow');
+          document.getElementById('wire3').setAttribute('opacity', '1');
+          document.getElementById('wire3').classList.add('animate-flow');
+          
+          setTimeout(() => runAnimationStep(3), 1500);
+          break;
+          
+        case 3:
+          // Motor starts spinning
+          statusText.textContent = '🔄 Langkah 3: Motor starter menerima arus besar dan mulai berputar...';
+          document.getElementById('wire4').setAttribute('opacity', '1');
+          document.getElementById('wire4').classList.add('animate-flow');
+          document.getElementById('current-flow').setAttribute('opacity', '1');
+          
+          const motorRotor = document.getElementById('motor-rotor');
+          motorRotor.classList.add('animate-rotate');
+          
+          // Battery pulse
+          document.getElementById('battery-group').classList.add('animate-pulse-glow');
+          document.getElementById('battery-group').style.color = '#22c55e';
+          
+          setTimeout(() => runAnimationStep(4), 2000);
+          break;
+          
+        case 4:
+          // Pinion engages
+          statusText.textContent = '⚙️ Langkah 4: Pinion gear bergerak maju dan berkaitan dengan flywheel...';
+          const pinionGroup = document.getElementById('pinion-group');
+          pinionGroup.style.transition = 'transform 0.5s ease';
+          pinionGroup.style.transform = 'translate(610px, 220px)';
+          
+          // Show spark effect
+          setTimeout(() => {
+            document.getElementById('spark-effect').setAttribute('opacity', '1');
+            document.getElementById('spark-effect').classList.add('animate-spark');
+          }, 400);
+          
+          // Start pinion rotation
+          const pinionGear = document.getElementById('pinion-gear');
+          pinionGear.classList.add('animate-rotate');
+          
+          setTimeout(() => runAnimationStep(5), 2000);
+          break;
+          
+        case 5:
+          // Flywheel rotates, engine starts
+          statusText.textContent = '✅ Langkah 5: Flywheel berputar, mesin hidup! Pinion otomatis terlepas.';
+          const flywheelRotor = document.getElementById('flywheel-rotor');
+          flywheelRotor.style.transition = 'transform 0.1s linear';
+          flywheelRotor.classList.add('animate-rotate');
+          
+          // Shake effect for engine starting
+          document.getElementById('flywheel-group').classList.add('animate-shake');
+          
+          setTimeout(() => {
+            document.getElementById('flywheel-group').classList.remove('animate-shake');
+            statusText.textContent = '🎉 Mesin berhasil dihidupkan! Sistem starter berfungsi dengan baik.';
+            
+            // Mark step 5 complete
+            const step5El = document.getElementById('step5');
+            step5El.setAttribute('fill', '#22c55e');
+            step5El.setAttribute('stroke', '#22c55e');
+            
+            animationRunning = false;
+          }, 2000);
+          break;
+      }
+    }
+
+    function resetAnimation() {
+      animationRunning = false;
+      
+      // Reset key
+      const key = document.getElementById('key');
+      key.style.transform = 'rotate(0deg)';
+      
+      // Reset relay
+      const relayContact = document.getElementById('relay-contact');
+      relayContact.style.transform = 'translateY(0)';
+      relayContact.setAttribute('fill', '#475569');
+      
+      // Reset wires
+      document.querySelectorAll('[id^="wire"]').forEach(wire => {
+        wire.setAttribute('opacity', '0.3');
+        wire.classList.remove('animate-flow');
+      });
+      
+      // Reset current flow
+      document.getElementById('current-flow').setAttribute('opacity', '0');
+      
+      // Reset motor
+      document.getElementById('motor-rotor').classList.remove('animate-rotate');
+      
+      // Reset battery
+      document.getElementById('battery-group').classList.remove('animate-pulse-glow');
+      
+      // Reset pinion
+      const pinionGroup = document.getElementById('pinion-group');
+      pinionGroup.style.transform = 'translate(590px, 220px)';
+      document.getElementById('pinion-gear').classList.remove('animate-rotate');
+      
+      // Reset flywheel
+      document.getElementById('flywheel-rotor').classList.remove('animate-rotate');
+      document.getElementById('flywheel-group').classList.remove('animate-shake');
+      
+      // Reset spark
+      document.getElementById('spark-effect').setAttribute('opacity', '0');
+      document.getElementById('spark-effect').classList.remove('animate-spark');
+      
+      // Reset step indicators
+      document.querySelectorAll('[id^="step"]').forEach(step => {
+        step.setAttribute('fill', '#1e293b');
+        step.setAttribute('stroke', '#475569');
+      });
+      
+      // Reset status text
+      document.getElementById('status-text').textContent = 'Tekan tombol START untuk memulai simulasi';
+    }
+
+    // Component Details
+    const componentDetails = {
+      aki: {
+        title: '🔋 Aki (Baterai)',
+        content: `
+          <div class="space-y-4">
+            <p><strong class="text-amber-400">Fungsi:</strong> Aki adalah sumber energi listrik utama yang menyimpan dan menyediakan arus listrik untuk seluruh sistem starter.</p>
+            
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-slate-800 p-4 rounded-xl">
+                <h5 class="font-semibold text-green-400 mb-2">Spesifikasi Umum:</h5>
+                <ul class="text-sm space-y-1">
+                  <li>• Tegangan: <strong>12V DC</strong></li>
+                  <li>• Kapasitas: <strong>45-100 Ah</strong></li>
+                  <li>• Arus Starting: <strong>300-600 CCA</strong></li>
+                  <li>• Tipe: Lead-Acid / AGM / Lithium</li>
+                </ul>
+              </div>
+              <div class="bg-slate-800 p-4 rounded-xl">
+                <h5 class="font-semibold text-blue-400 mb-2">Cara Kerja:</h5>
+                <p class="text-sm">Aki mengubah energi kimia menjadi energi listrik melalui reaksi elektrokimia antara plat timbal (Pb) dan asam sulfat (H₂SO₄).</p>
+              </div>
+            </div>
+            
+            <div class="bg-amber-500/10 p-4 rounded-xl border border-amber-500/30">
+              <h5 class="font-semibold text-amber-400 mb-2">⚠️ Peringatan:</h5>
+              <p class="text-sm">Aki yang lemah dapat menyebabkan starting lambat atau gagal. Periksa tegangan aki secara berkala (minimal 12.4V saat istirahat).</p>
+            </div>
+          </div>
+        `
+      },
+      kunci: {
+        title: '🔑 Kunci Kontak (Ignition Switch)',
+        content: `
+          <div class="space-y-4">
+            <p><strong class="text-amber-400">Fungsi:</strong> Kunci kontak adalah saklar utama yang mengontrol aliran listrik ke berbagai sistem kelistrikan mobil.</p>
+            
+            <div class="bg-slate-800 p-4 rounded-xl">
+              <h5 class="font-semibold text-amber-400 mb-3">4 Posisi Kunci Kontak:</h5>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-slate-700 p-3 rounded-lg">
+                  <span class="font-bold text-slate-400">OFF</span>
+                  <p class="text-sm mt-1">Semua sistem mati, kunci bisa dilepas</p>
+                </div>
+                <div class="bg-slate-700 p-3 rounded-lg">
+                  <span class="font-bold text-blue-400">ACC</span>
+                  <p class="text-sm mt-1">Aksesori aktif (radio, AC blower)</p>
+                </div>
+                <div class="bg-slate-700 p-3 rounded-lg">
+                  <span class="font-bold text-green-400">ON</span>
+                  <p class="text-sm mt-1">Sistem kelistrikan utama aktif</p>
+                </div>
+                <div class="bg-slate-700 p-3 rounded-lg">
+                  <span class="font-bold text-amber-400">START</span>
+                  <p class="text-sm mt-1">Motor starter beroperasi</p>
+                </div>
+              </div>
+            </div>
+            
+            <p class="text-sm text-slate-400">Pada mobil modern, kunci kontak digantikan oleh tombol start/stop dengan sistem keyless entry dan immobilizer untuk keamanan.</p>
+          </div>
+        `
+      },
+      relay: {
+        title: '🔌 Relay Starter (Solenoid)',
+        content: `
+          <div class="space-y-4">
+            <p><strong class="text-amber-400">Fungsi:</strong> Relay starter adalah saklar elektromagnetik yang menghubungkan arus besar dari aki ke motor starter menggunakan arus kecil dari kunci kontak.</p>
+            
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-slate-800 p-4 rounded-xl">
+                <h5 class="font-semibold text-purple-400 mb-2">Komponen Internal:</h5>
+                <ul class="text-sm space-y-1">
+                  <li>• <strong>Coil:</strong> Kumparan elektromagnet</li>
+                  <li>• <strong>Plunger:</strong> Inti besi yang bergerak</li>
+                  <li>• <strong>Contact Disc:</strong> Penghubung arus</li>
+                  <li>• <strong>Return Spring:</strong> Pegas pengembalian</li>
+                </ul>
+              </div>
+              <div class="bg-slate-800 p-4 rounded-xl">
+                <h5 class="font-semibold text-blue-400 mb-2">Mengapa Perlu Relay?</h5>
+                <p class="text-sm">Motor starter membutuhkan arus 100-300A. Tanpa relay, kunci kontak harus menangani arus besar ini dan akan cepat rusak.</p>
+              </div>
+            </div>
+            
+            <div class="bg-purple-500/10 p-4 rounded-xl border border-purple-500/30">
+              <h5 class="font-semibold text-purple-400 mb-2">💡 Tanda Relay Bermasalah:</h5>
+              <p class="text-sm">Bunyi "klik" saat memutar kunci tapi mesin tidak cranking menandakan relay bekerja tapi kontak utamanya bermasalah.</p>
+            </div>
+          </div>
+        `
+      },
+      motor: {
+        title: '⚡ Motor Starter',
+        content: `
+          <div class="space-y-4">
+            <p><strong class="text-amber-400">Fungsi:</strong> Motor starter mengubah energi listrik dari aki menjadi energi mekanik (putaran) untuk memutar crankshaft mesin.</p>
+            
+            <div class="bg-slate-800 p-4 rounded-xl">
+              <h5 class="font-semibold text-orange-400 mb-3">Jenis Motor Starter:</h5>
+              <div class="space-y-3">
+                <div class="flex items-start gap-3">
+                  <span class="text-lg">1️⃣</span>
+                  <div>
+                    <strong class="text-white">Direct Drive (DD)</strong>
+                    <p class="text-sm text-slate-400">Pinion langsung terhubung ke armature, konstruksi sederhana</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-lg">2️⃣</span>
+                  <div>
+                    <strong class="text-white">Gear Reduction (GR)</strong>
+                    <p class="text-sm text-slate-400">Menggunakan gear set untuk meningkatkan torsi, lebih ringan dan efisien</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="text-lg">3️⃣</span>
+                  <div>
+                    <strong class="text-white">Planetary Gear</strong>
+                    <p class="text-sm text-slate-400">Variasi gear reduction dengan planetary gear, sangat kompak</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-orange-500/10 p-3 rounded-xl">
+                <span class="text-orange-400 font-semibold">Kecepatan:</span>
+                <p class="text-xl font-bold text-white">2000-3000 RPM</p>
+              </div>
+              <div class="bg-orange-500/10 p-3 rounded-xl">
+                <span class="text-orange-400 font-semibold">Torsi Output:</span>
+                <p class="text-xl font-bold text-white">8-15 Nm</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      pinion: {
+        title: '⚙️ Pinion Gear',
+        content: `
+          <div class="space-y-4">
+            <p><strong class="text-amber-400">Fungsi:</strong> Pinion gear adalah gigi kecil yang menghubungkan motor starter dengan ring gear pada flywheel untuk meneruskan putaran.</p>
+            
+            <div class="bg-slate-800 p-4 rounded-xl">
+              <h5 class="font-semibold text-pink-400 mb-3">Mekanisme Kerja:</h5>
+              <ol class="space-y-2 text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="bg-pink-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs flex-shrink-0">1</span>
+                  <span>Solenoid mendorong pinion maju saat relay aktif</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="bg-pink-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs flex-shrink-0">2</span>
+                  <span>Pinion berkaitan dengan ring gear flywheel</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="bg-pink-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs flex-shrink-0">3</span>
+                  <span>Putaran motor diteruskan ke crankshaft</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="bg-pink-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs flex-shrink-0">4</span>
+                  <span>Overrunning clutch melepas pinion saat mesin hidup</span>
+                </li>
+              </ol>
+            </div>
+            
+            <div class="bg-pink-500/10 p-4 rounded-xl border border-pink-500/30">
+              <h5 class="font-semibold text-pink-400 mb-2">🔧 Overrunning Clutch:</h5>
+              <p class="text-sm">Mekanisme ini memungkinkan pinion berputar bebas saat mesin sudah hidup, mencegah motor starter rusak karena kecepatan mesin yang lebih tinggi.</p>
+            </div>
+          </div>
+        `
+      },
+      flywheel: {
+        title: '🔄 Flywheel (Ring Gear)',
+        content: `
+          <div class="space-y-4">
+            <p><strong class="text-amber-400">Fungsi:</strong> Flywheel adalah roda gila berat yang terhubung langsung ke crankshaft. Ring gear di tepinya menerima putaran dari pinion starter.</p>
+            
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-slate-800 p-4 rounded-xl">
+                <h5 class="font-semibold text-slate-300 mb-2">Fungsi Flywheel:</h5>
+                <ul class="text-sm space-y-1">
+                  <li>• Menyimpan energi rotasi (inersia)</li>
+                  <li>• Meratakan putaran mesin</li>
+                  <li>• Tempat kopling menempel</li>
+                  <li>• Menerima putaran dari starter</li>
+                </ul>
+              </div>
+              <div class="bg-slate-800 p-4 rounded-xl">
+                <h5 class="font-semibold text-blue-400 mb-2">Ring Gear:</h5>
+                <p class="text-sm">Gigi besar di tepi flywheel (100-150 gigi) yang berkaitan dengan pinion (8-12 gigi), menciptakan rasio reduksi sekitar 10:1 hingga 15:1.</p>
+              </div>
+            </div>
+            
+            <div class="bg-slate-500/10 p-4 rounded-xl border border-slate-500/30">
+              <h5 class="font-semibold text-slate-300 mb-2">📐 Rasio Gigi:</h5>
+              <p class="text-sm">Dengan rasio 10:1, motor starter yang berputar 3000 RPM akan memutar crankshaft sekitar 300 RPM - cukup untuk menghidupkan mesin.</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function showComponentDetail(component) {
+      const detail = componentDetails[component];
+      if (!detail) return;
+      
+      document.getElementById('detail-title').textContent = detail.title;
+      document.getElementById('detail-content').innerHTML = detail.content;
+      document.getElementById('component-detail').classList.remove('hidden');
+      
+      // Scroll to detail
+      document.getElementById('component-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      
+      // Highlight active card
+      document.querySelectorAll('.component-card').forEach(card => card.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+
+    function hideComponentDetail() {
+      document.getElementById('component-detail').classList.add('hidden');
+      document.querySelectorAll('.component-card').forEach(card => card.classList.remove('active'));
+    }
+
+    // Quiz Data
+    const quizQuestions = [
+      {
+        question: "Apa fungsi utama dari sistem starter pada mobil?",
+        options: [
+          "Menyediakan pencahayaan interior",
+          "Menghidupkan mesin kendaraan",
+          "Mengontrol sistem pendingin",
+          "Mengisi ulang aki"
+        ],
+        correct: 1,
+        explanation: "Sistem starter berfungsi untuk menghidupkan mesin kendaraan dengan memutar crankshaft hingga mesin dapat menyala sendiri."
+      },
+      {
+        question: "Berapa tegangan standar aki yang digunakan pada mobil penumpang?",
+        options: [
+          "6 Volt",
+          "12 Volt",
+          "24 Volt",
+          "48 Volt"
+        ],
+        correct: 1,
+        explanation: "Mobil penumpang umumnya menggunakan aki dengan tegangan 12 Volt. Kendaraan berat seperti truk menggunakan 24 Volt."
+      },
+      {
+        question: "Mengapa relay starter diperlukan dalam sistem starter?",
+        options: [
+          "Untuk mempercantik tampilan mesin",
+          "Untuk menghubungkan arus besar tanpa membebani kunci kontak",
+          "Untuk memperlambat putaran motor starter",
+          "Untuk menghemat bahan bakar"
+        ],
+        correct: 1,
+        explanation: "Relay starter memungkinkan arus kecil dari kunci kontak mengontrol arus besar (100-300A) ke motor starter, melindungi kunci kontak dari kerusakan."
+      },
+      {
+        question: "Apa yang terjadi ketika kunci kontak diputar ke posisi START?",
+        options: [
+          "Hanya lampu dashboard yang menyala",
+          "AC mulai beroperasi",
+          "Relay starter teraktivasi dan motor starter berputar",
+          "Sistem audio aktif"
+        ],
+        correct: 2,
+        explanation: "Pada posisi START, arus mengalir ke relay starter yang kemudian mengaktifkan motor starter untuk memutar mesin."
+      },
+      {
+        question: "Berapa kisaran arus listrik yang dibutuhkan motor starter?",
+        options: [
+          "1-5 Ampere",
+          "10-20 Ampere",
+          "100-300 Ampere",
+          "1000-2000 Ampere"
+        ],
+        correct: 2,
+        explanation: "Motor starter membutuhkan arus sangat besar, sekitar 100-300 Ampere, untuk menghasilkan torsi tinggi yang diperlukan untuk memutar mesin."
+      },
+      {
+        question: "Apa fungsi dari overrunning clutch pada pinion gear?",
+        options: [
+          "Mempercepat putaran pinion",
+          "Mencegah motor starter rusak saat mesin sudah hidup",
+          "Menghentikan mesin secara otomatis",
+          "Mengisi ulang aki"
+        ],
+        correct: 1,
+        explanation: "Overrunning clutch memungkinkan pinion berputar bebas saat mesin sudah hidup dan berputar lebih cepat dari motor starter, mencegah kerusakan."
+      },
+      {
+        question: "Apa tanda umum relay starter bermasalah?",
+        options: [
+          "Lampu sein tidak berfungsi",
+          "Bunyi 'klik' saat kunci diputar tapi mesin tidak cranking",
+          "AC tidak dingin",
+          "Wiper tidak bergerak"
+        ],
+        correct: 1,
+        explanation: "Bunyi 'klik' menandakan elektromagnet relay bekerja, tapi kontak utama tidak dapat menghubungkan arus ke motor starter."
+      },
+      {
+        question: "Berapa rasio gigi antara pinion dan ring gear pada flywheel?",
+        options: [
+          "1:1",
+          "2:1",
+          "10:1 hingga 15:1",
+          "100:1"
+        ],
+        correct: 2,
+        explanation: "Rasio sekitar 10:1 hingga 15:1 memungkinkan motor starter yang berputar cepat (2000-3000 RPM) memutar crankshaft pada kecepatan yang sesuai (200-300 RPM)."
+      },
+      {
+        question: "Berapa lama maksimal motor starter boleh dioperasikan terus-menerus?",
+        options: [
+          "1 detik",
+          "10 detik",
+          "1 menit",
+          "5 menit"
+        ],
+        correct: 1,
+        explanation: "Motor starter tidak boleh dioperasikan lebih dari 10 detik terus-menerus untuk mencegah overheating. Jika mesin tidak hidup, tunggu 30 detik sebelum mencoba lagi."
+      },
+      {
+        question: "Komponen apa yang menyimpan energi rotasi dan meratakan putaran mesin?",
+        options: [
+          "Aki",
+          "Motor starter",
+          "Flywheel",
+          "Relay starter"
+        ],
+        correct: 2,
+        explanation: "Flywheel (roda gila) adalah komponen berat yang menyimpan energi rotasi (inersia) dan berfungsi meratakan putaran mesin serta tempat kopling menempel."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      if (currentQuestion >= quizQuestions.length) {
+        showResult();
+        return;
+      }
+      
+      answered = false;
+      const q = quizQuestions[currentQuestion];
+      const container = document.getElementById('quiz-container');
+      
+      container.innerHTML = `
+        <div class="animate-bounce-in">
+          <div class="bg-slate-900 rounded-xl p-6 mb-6">
+            <div class="flex items-start gap-4">
+              <span class="bg-gradient-to-br from-amber-400 to-orange-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                ${currentQuestion + 1}
+              </span>
+              <p class="text-lg text-white font-medium">${q.question}</p>
+            </div>
+          </div>
+          
+          <div class="space-y-3" id="options-container">
+            ${q.options.map((opt, i) => `
+              <button onclick="selectAnswer(${i})" class="quiz-option w-full text-left p-4 bg-slate-900 border-2 border-slate-700 rounded-xl text-slate-300 hover:text-white transition-all flex items-center gap-4">
+                <span class="w-8 h-8 rounded-full border-2 border-slate-600 flex items-center justify-center font-semibold text-sm">
+                  ${String.fromCharCode(65 + i)}
+                </span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          
+          <div id="explanation" class="hidden mt-6 p-4 rounded-xl"></div>
+          
+          <div class="mt-6 flex justify-end">
+            <button id="next-btn" onclick="nextQuestion()" class="hidden px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold rounded-xl hover:from-amber-600 hover:to-orange-700 transition-all">
+              ${currentQuestion < quizQuestions.length - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil →'}
+            </button>
+          </div>
+        </div>
+      `;
+      
+      updateProgress();
+    }
+
+    function selectAnswer(index) {
+      if (answered) return;
+      answered = true;
+      
+      const q = quizQuestions[currentQuestion];
+      const options = document.querySelectorAll('.quiz-option');
+      const explanation = document.getElementById('explanation');
+      
+      options.forEach((opt, i) => {
+        opt.classList.add('disabled');
+        opt.style.pointerEvents = 'none';
+        
+        if (i === q.correct) {
+          opt.classList.add('correct');
+        } else if (i === index && index !== q.correct) {
+          opt.classList.add('wrong');
+        }
+      });
+      
+      if (index === q.correct) {
+        score++;
+        explanation.className = 'mt-6 p-4 rounded-xl bg-green-500/20 border border-green-500/30';
+        explanation.innerHTML = `
+          <p class="text-green-400 font-semibold mb-2">✅ Benar!</p>
+          <p class="text-slate-300">${q.explanation}</p>
+        `;
+      } else {
+        explanation.className = 'mt-6 p-4 rounded-xl bg-red-500/20 border border-red-500/30';
+        explanation.innerHTML = `
+          <p class="text-red-400 font-semibold mb-2">❌ Kurang tepat</p>
+          <p class="text-slate-300">${q.explanation}</p>
+        `;
+      }
+      
+      explanation.classList.remove('hidden');
+      document.getElementById('next-btn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      renderQuestion();
+    }
+
+    function updateProgress() {
+      const progress = document.getElementById('quiz-progress');
+      const fill = document.getElementById('progress-fill');
+      
+      progress.textContent = `${currentQuestion}/${quizQuestions.length}`;
+      fill.style.width = `${(currentQuestion / quizQuestions.length) * 100}%`;
+    }
+
+    function showResult() {
+      const container = document.getElementById('quiz-container');
+      const result = document.getElementById('quiz-result');
+      const percentage = (score / quizQuestions.length) * 100;
+      
+      container.classList.add('hidden');
+      result.classList.remove('hidden');
+      
+      let icon, title, titleClass;
+      
+      if (percentage >= 80) {
+        icon = '🏆';
+        title = 'Luar Biasa!';
+        titleClass = 'text-amber-400';
+      } else if (percentage >= 60) {
+        icon = '👍';
+        title = 'Bagus!';
+        titleClass = 'text-green-400';
+      } else if (percentage >= 40) {
+        icon = '📚';
+        title = 'Terus Belajar!';
+        titleClass = 'text-blue-400';
+      } else {
+        icon = '💪';
+        title = 'Jangan Menyerah!';
+        titleClass = 'text-purple-400';
+      }
+      
+      document.getElementById('result-icon').textContent = icon;
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-title').className = `text-3xl font-bold mb-2 ${titleClass}`;
+      document.getElementById('result-score').innerHTML = `
+        Skor kamu: <strong class="text-white">${score}</strong> dari <strong class="text-white">${quizQuestions.length}</strong> soal (${percentage}%)
+      `;
+      
+      // Update final progress
+      document.getElementById('quiz-progress').textContent = `${quizQuestions.length}/${quizQuestions.length}`;
+      document.getElementById('progress-fill').style.width = '100%';
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+      
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      
+      renderQuestion();
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function() {
+      // Start with animasi tab
+      showTab('animasi');
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bb67b3c2370b5b8',t:'MTc2Nzk4ODQxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
